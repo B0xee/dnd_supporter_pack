@@ -16,9 +16,11 @@ Branching strategy (GitHub flow)
 
 We use GitHub flow: short-lived feature branches, merged into main through pull requests.
 
+```text
 main  ──●────────●────────●────────●──  (tag v26.T3 at handover)
          \      /  \      /
           feature/...    feature/...
+```
           
 Main is the only long-lived branch and the single source of truth.
 
