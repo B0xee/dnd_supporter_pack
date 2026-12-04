@@ -41,7 +41,7 @@ A stream lead reviews and approves it. GitHub won't let you approve your own pul
 Once it's approved, merge it and delete the branch. If main has moved on while you were working, run git pull origin main on your branch first and fix any conflicts.
 
 Branch naming
-Name every branch `<type>/<team>-<short-description>`, all lower case, with hyphens instead of spaces.
+Name every branch `<type>/<short-description>`, all lower case, with hyphens instead of spaces.
 Part 	Use
 type 	feature for new work, fix for bug fixes, docs for documentation only
 short-description 	Two to four words saying what the branch does
