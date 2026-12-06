@@ -1,0 +1,204 @@
+#Imports
+import random
+
+
+
+#Class: Character
+#Purpose: To hold character information (includes their name, class, species, background and alignment).
+#         It also uses __str__  and  __repr__ to print in a way that displays the information.
+class Character:
+    def __init__(self, name, char_class, species, background, alignment):
+        self.name = name
+        self.char_class = char_class
+        self.species = species
+        self.background = background
+        self.alignment = alignment
+
+    def __str__(self):
+        return f"name: {self.name}, class: {self.char_class}, species: {self.species}, background: {self.background}, alignment: {self.alignment}"
+
+    __repr__ = __str__
+
+
+
+
+#Class: Abilities
+#Purpose: to hold ability scores of character (strength, dexterity, constitution, intelligence
+#         wisdom, charisma) along with modifiers. Also includes __str__ and __repr__
+#         for displaying info.
+class Abilities:
+    def __init__(self, strength, dexterity, constitution, intelligence, wisdom, charisma):
+        self.strength = strength
+        self.dexterity = dexterity
+        self.constitution = constitution
+        self.intelligence = intelligence
+        self.wisdom = wisdom
+        self.charisma = charisma
+
+    def __str__(self):
+        return f"strength: {self.strength}, dexterity: {self.dexterity}, constitution: {self.constitution}, intelligence: {self.intelligence}, wisdom: {self.wisdom}, charisma: {self.charisma}"
+
+    __repr__ = __str__
+
+
+
+
+
+#Class: Dice
+#Purpose: Rolls dice, returns based on dice
+class Dice:
+    def __init__(self, sides):
+        self.sides = sides
+
+    def roll(self):
+        return random.randint(1, self.sides)
+
+d20 = Dice(20)
+
+
+#Class: Mechanics
+#Purpose: Mechanics of the game --> makes everything  happen
+#this includes the character choices, as well as their stats
+class Mechanics:
+
+#This part for name -- makes character name, then uses a loop to make sure its not empty
+    def create_name(self):
+        while True:
+            name = input("what is your characters name?").strip()
+            if name:
+                return name
+            print("You have to choose a name")
+
+#For choosing class (12 options), checks that the chosen option is one of the given 12
+    def create_class(self):
+        classes = {
+            "1":"Barbarian", "2":"Bard", "3":"Cleric", "4":"Druid", "5":"Fighter","6": "Monk",
+            "7":"Paladin", "8": "Ranger", "9" : "Rogue","10":"Sorcerer", "11":"Warlock",
+            "12":"Wizard"
+            }
+        
+        print("""
+           1. Barbarian: a tough melee fighter
+           2. Bard: a magical performer and support
+           3. Cleric: a divine spellcaster (often a healer)
+           4. Druid: a user of nature magic and a shapeshifter
+           5. Fighter: weapons and armour expert
+           6. Monk: fast martial artist
+           7. Paladin: a holy warrior bound by oath
+           8. Ranger: tracker and hunter with some magic
+           9. Rogue: stealthy, and skilled at sneak attacks
+           10. Sorcerer: innate magic
+           11. Warlock: magic from pact with patron
+           12. Wizard:  magic learnt through study
+           """)
+
+        while True: 
+           choice = input("Choose your class (1-12)").strip()
+           if choice in classes:
+               return classes[choice]
+           print("choose only the given classes (1-12)")
+
+# gives 10 species options to choose from, giving a brief explanation of each one
+    def create_species(self):
+        species = {
+            "1":"Human", "2":"Elf", "3":"Halfling", "4":"Dwarf", "5":"Gnome","6": "Dragonborn",
+            "7":"Goliath", "8": "Orc", "9" : "Tiefling","10":"Aasimar"
+        }
+
+        print("""
+        1. Human: versatile and resourceful
+        2. Elf: graceful, with keen instincts and fey ancestry
+        3. Halfling: small, nimble and lucky
+        4. Dwarf: hard and resilient
+        5. Gnome: small, clever and magic resistant
+        6. Dragonborn: dragonic ancestry, with breath weapon
+        7. Goliath: large and strong, descendant from giants
+        8. Orc: tough and relentless
+        9. Tiefling: fiendish heritage
+        10. Aasimar: touched by celestial power
+        """)
+
+        while True:
+            choice = input("What race do you choose (1-10)")
+            if choice in species:
+                return species[choice]
+            print("choose only the given species (1-10)")
+
+# Gives 9 background options for user to choose from
+    def create_background(self):
+        background = {
+            "1":"Artisan", "2":"Criminal", "3":"Farmer", "4":"Entertainer", "5":"Noble","6": "Soldier",
+            "7":"Merchant", "8": "Sage", "9":"Sailor"
+        }
+
+        print("""
+        1. Artisan
+        2. Criminal
+        3. Farmer
+        4. Entertainer
+        5. Noble
+        6. Soldier
+        7. Merchant
+        8. Sage
+        9. Sailor
+        """)
+
+        while True:
+            choice = input("what background do you choose (1-9)")
+            if choice in background:
+                return background[choice]
+            print("choose only one of the given background (1-9)")
+
+#For user to choose character alignment (9 options)
+    def create_alignment(self):
+        alignment = {
+            "1":"Lawful Good", "2":"Neutral Good", "3":"Chaotic Good", "4":"Lawful Neutral", "5":"True Neutral","6": "Chaotic Neutral",
+            "7":"Lawful Evil", "8": "Neutral Evil", "9":"Chaotic Evil"
+        }
+
+        print(""" 
+                |    Good         |  Neutral           |  Evil           |
+        ________|_________________|____________________|_________________|
+        Lawful  | 1. lawful good  | 4. lawful neutral  | 7. lawful evil  |
+        ________|_________________|____________________|_________________|
+        Neutral | 2. neutral good | 5. true neutral    | 8. neutral evil | 
+        ________|_________________|____________________|_________________|
+        Chaotic | 3. chaotic good | 6. chaotic neutral | 9. chaotic evil |
+        ________|_________________|____________________|_________________|
+        """)
+
+        while True:
+            choice = input("What alignment do you want to be? (1-9)")
+            if choice in alignment:
+                return alignment[choice]
+            print("You must choose one of the given alignments (1-9)")
+
+
+#This section is for character stats (rolling the 20 side dice for their randomised stat range)
+    def create_stats(self):
+        abilities = [
+            "strength", "dexterity","constitution", "intelligence",
+            "wisdom", "charisma"
+        ]
+
+        stats = {}
+        
+        for stat in abilities:
+            input(f"Click 'enter' to roll for your {stat} stat")
+            stats[stat] = d20.roll()
+            print(f"{stat}: {stats[stat]}")
+        return Abilities(**stats)
+
+#I can make a class for this, but since I'm not too sure abt how you want to format it
+#This is just here to show you what the rest of the code is looking like
+game = Mechanics()
+name = game.create_name()
+char_class = game.create_class()
+species = game.create_species()
+background = game.create_background()
+alignment = game.create_alignment()
+abilities = game.create_stats()
+
+character = Character(name, char_class, species, background, alignment)
+print(character)
+print(abilities)
